@@ -83,6 +83,8 @@ class Game {
         param: 'vhf',
         element: document.getElementById('vhfKnob')!,
         valueElement: document.getElementById('vhfValue')!,
+        sliderElement: document.getElementById('vhfSlider')!,
+        sliderValueElement: document.getElementById('vhfSliderValue')!,
         min: 0,
         max: 250,
         initialValue: 100,
@@ -92,6 +94,8 @@ class Game {
         param: 'uhf',
         element: document.getElementById('uhfKnob')!,
         valueElement: document.getElementById('uhfValue')!,
+        sliderElement: document.getElementById('uhfSlider')!,
+        sliderValueElement: document.getElementById('uhfSliderValue')!,
         min: 100,
         max: 800,
         initialValue: 400,
@@ -101,6 +105,8 @@ class Game {
         param: 'antenna',
         element: document.getElementById('antennaKnob')!,
         valueElement: document.getElementById('antennaValue')!,
+        sliderElement: document.getElementById('antennaSlider')!,
+        sliderValueElement: document.getElementById('antennaSliderValue')!,
         min: 0,
         max: 360,
         initialValue: 180,
@@ -121,6 +127,23 @@ class Game {
 
     window.addEventListener('resize', () => {
       this.renderer?.resize();
+      if (this.knobController) {
+        requestAnimationFrame(() => {
+          for (const param of ['vhf', 'uhf', 'antenna'] as KnobParam[]) {
+            const value = this.knobController!.getValue(param);
+            this.knobController!.setValue(param, value);
+          }
+        });
+      }
+    });
+
+    requestAnimationFrame(() => {
+      if (this.knobController) {
+        for (const param of ['vhf', 'uhf', 'antenna'] as KnobParam[]) {
+          const value = this.knobController.getValue(param);
+          this.knobController.setValue(param, value);
+        }
+      }
     });
 
     void this.knobController;

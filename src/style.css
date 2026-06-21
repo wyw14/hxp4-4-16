@@ -165,6 +165,75 @@ html, body {
     inset 0 -1px 2px rgba(255, 255, 255, 0.03);
 }
 
+.slider-controls {
+  display: none;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.slider-value {
+  color: #ffaa44;
+  font-size: 24px;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(255, 170, 68, 0.6);
+  min-width: 80px;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+}
+
+.slider-track {
+  width: 56px;
+  height: 200px;
+  background: #0a0806;
+  border-radius: 28px;
+  position: relative;
+  cursor: pointer;
+  touch-action: none;
+  box-shadow:
+    inset 0 4px 8px rgba(0, 0, 0, 0.9),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+
+.slider-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, #ff3300, #ffaa00, #00ff66);
+  border-radius: 28px;
+  transition: height 0.05s ease;
+  box-shadow: 0 0 15px rgba(255, 170, 68, 0.5);
+}
+
+.slider-thumb {
+  position: absolute;
+  left: 50%;
+  width: 44px;
+  height: 24px;
+  background: radial-gradient(circle at 50% 40%, #5a4a3a, #2a2420);
+  border-radius: 12px;
+  transform: translateX(-50%);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.7),
+    inset 0 1px 2px rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+  transition: bottom 0.05s ease;
+}
+
+.slider-label {
+  color: #8a7a6a;
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
 .knob-group {
   display: flex;
   flex-direction: column;
@@ -327,4 +396,102 @@ html, body {
 
 #foundCount {
   color: #6a5a3a;
+}
+
+@media (max-width: 768px) {
+  .tv-frame {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .tv-screen-container {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-width: 480px;
+  }
+
+  .knob-controls {
+    display: none;
+  }
+
+  .slider-controls {
+    display: flex;
+    padding: 20px 16px;
+    gap: 12px;
+  }
+
+  .slider-value {
+    font-size: 28px;
+  }
+
+  .slider-track {
+    width: 60px;
+    height: 220px;
+  }
+
+  .slider-thumb {
+    width: 48px;
+    height: 28px;
+  }
+
+  .brand-label {
+    font-size: 12px;
+    letter-spacing: 6px;
+  }
+
+  .status-bar {
+    padding: 10px 14px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .signal-meter-label {
+    font-size: 9px;
+  }
+
+  .weather-label {
+    display: none;
+  }
+
+  .power-button {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .instructions {
+    font-size: 10px;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .slider-track {
+    width: 50px;
+    height: 180px;
+  }
+
+  .slider-value {
+    font-size: 22px;
+    min-width: 60px;
+  }
+
+  .slider-thumb {
+    width: 40px;
+    height: 24px;
+  }
+
+  .slider-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .signal-name {
+    font-size: 20px;
+  }
+
+  .signal-description {
+    font-size: 14px;
+  }
 }
